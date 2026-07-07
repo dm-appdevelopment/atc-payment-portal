@@ -1,0 +1,66 @@
+============================================
+  GITHUB UPLOAD - STEP BY STEP (Hindi)
+============================================
+
+PROBLEM: GitHub login nahi hua isliye upload fail ho raha hai.
+
+============================================
+  METHOD 1 - GitHub Website (SABSE EASY)
+============================================
+
+STEP 1: Browser mein kholo:
+   https://github.com/new
+
+STEP 2: Fill karo:
+   - Repository name: atc-payment-portal
+   - Public select karo
+   - README, .gitignore, license - KUCH MAT TICK KARO (sab blank)
+   - "Create repository" click karo
+
+STEP 3: Page par ye commands dikhengi.
+   Neeche wali commands PowerShell mein chalao
+   (YOUR_USERNAME apna GitHub username se replace karo):
+
+   cd C:\Users\a\atc-payment-portal
+   git remote add origin https://github.com/YOUR_USERNAME/atc-payment-portal.git
+   git branch -M main
+   git push -u origin main
+
+STEP 4: Login popup aayega:
+   - Username: apna GitHub username
+   - Password: GitHub PASSWORD NAHI - Personal Access Token use karo
+
+   Token banane ke liye:
+   https://github.com/settings/tokens/new
+
+   - Note: atc-portal
+   - Expiration: 90 days
+   - Scopes: "repo" tick karo
+   - Generate token
+   - Token COPY karo (sirf ek baar dikhega!)
+   - Password ki jagah ye token paste karo
+
+============================================
+  METHOD 2 - GitHub CLI Login
+============================================
+
+PowerShell mein:
+
+   cd C:\Users\a\atc-payment-portal
+   gh auth login
+
+   Select karo:
+   > GitHub.com
+   > HTTPS
+   > Login with a web browser
+   > Y (Yes)
+   - Browser khulega, code copy karo, paste karo
+   - Authorize karo
+
+   Phir:
+   gh repo create atc-payment-portal --public --source=. --remote=origin --push
+
+============================================
+  HELP
+============================================
+Agar error aaye to screenshot bhejo ya error message copy karo.
