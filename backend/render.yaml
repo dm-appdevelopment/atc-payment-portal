@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: atc-payment-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: FRONTEND_URL
+        sync: false
+      - key: UPI_VPA
+        value: agarwaltaxconprivatelimited@aubank
+      - key: UPI_MERCHANT_NAME
+        value: Agarwal Taxcon Pvt. Ltd.
+      - key: COMPANY_NAME
+        value: Agarwal Taxcon Pvt. Ltd.
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
